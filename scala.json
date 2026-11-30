@@ -15,6 +15,13 @@
         "sbt/sbt"
       ],
       "groupName": "Scala build"
+    },
+    {
+      "description": "Look up sbt plugins via their Maven-style maven-metadata.xml instead of the sbt-plugin datasource's directory listings, which Maven Central rate-limits",
+      "matchDatasources": ["sbt-plugin"],
+      "matchPackageNames": ["org.playframework:sbt-plugin"],
+      "overrideDatasource": "maven",
+      "overridePackageName": "{{packageName}}_2.12_1.0"
     }
   ]
 }
