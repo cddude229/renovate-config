@@ -1,0 +1,5 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Dependency updates only between 5am and 7am Pacific on Saturday, dropping base's Wednesday run; security updates and lock file maintenance keep their own schedules. Extend it after default or base, since a later preset's schedule wins",
+  "schedule": ["* 5-6 * * 6"]
+}
