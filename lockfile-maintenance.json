@@ -1,9 +1,10 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Weekly lock file maintenance between 5am and 7am Pacific on Sunday, separate from the Wednesday/Saturday updates; always reviewed by hand",
+  "description": "Weekly lock file maintenance between 5am and 7am Pacific on Sunday, separate from the Wednesday/Saturday updates; always reviewed by hand, so opened as a draft PR",
   "lockFileMaintenance": {
     "enabled": true,
     "automerge": false,
+    "draftPR": true,
     "schedule": ["* 5-6 * * 0"]
   }
 }
