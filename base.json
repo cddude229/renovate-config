@@ -20,7 +20,6 @@
     "osvVulnerabilitySummary": "unresolved"
   },
   "vulnerabilityAlerts": {
-    "schedule": ["at any time"],
     "labels": ["security"]
   },
   "packageRules": [
