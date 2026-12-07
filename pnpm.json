@@ -5,7 +5,7 @@
   "postUpdateOptions": ["pnpmDedupe"],
   "packageRules": [
     {
-      "description": "Update pnpm and turbo in one PR, since turbo runs every pnpm task",
+      "description": "Update pnpm and turbo in one PR, since turbo runs every pnpm task; eslint-plugin-turbo also matches js's ESLint group, and this later rule wins",
       "matchPackageNames": ["pnpm", "turbo", "eslint-plugin-turbo"],
       "groupName": "pnpm and turbo"
     }
