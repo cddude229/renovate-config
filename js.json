@@ -4,16 +4,15 @@
   "extends": ["group:nodeJsWithTypes"],
   "packageRules": [
     {
-      "description": "Update ESLint, its plugins and configs, typescript-eslint and globals in one PR, since they break together",
+      "description": "Update ESLint, its plugins and configs, and typescript-eslint in one PR, since they break together",
+      "extends": ["packages:eslint"],
+      "groupName": "ESLint"
+    },
+    {
+      "description": "Add the ESLint packages packages:eslint misses to the ESLint group",
       "matchPackageNames": [
-        "eslint",
-        "@eslint/**",
-        "@eslint-react/**",
-        "eslint-plugin-*",
-        "eslint-config-*",
-        "typescript-eslint",
-        "@typescript-eslint/**",
         "globals",
+        "@eslint-react/**",
         "@next/eslint-plugin-next"
       ],
       "groupName": "ESLint"
