@@ -13,9 +13,6 @@ fit, as `github>cddude229/renovate-config:<name>`:
 - **Go:** `go`.
 - **Scala (Maven or sbt):** `scala`.
 
-`lockfile-maintenance` is deprecated and empty, since `js` now runs lock file maintenance itself;
-drop it from `extends`.
-
 ## How settings combine
 
 Settings a repo sets itself replace the preset's value, except for `packageRules`, `postUpdateOptions`,
