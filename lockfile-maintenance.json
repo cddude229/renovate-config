@@ -1,10 +1,4 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Weekly lock file maintenance between 5am and 7am Pacific on Sunday, separate from the Wednesday/Saturday updates; always reviewed by hand, so opened as a draft PR",
-  "lockFileMaintenance": {
-    "enabled": true,
-    "automerge": false,
-    "draftPR": true,
-    "schedule": ["* 5-6 * * 0"]
-  }
+  "description": "Deprecated and empty: js (and so npm and pnpm) now turns on lock file maintenance. Kept until no repo extends it"
 }

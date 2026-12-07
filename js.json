@@ -1,19 +1,24 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "JS/TS repos (npm and pnpm extend this): Node.js and ESLint updates grouped, and TypeScript held on 6",
+  "description": "JS/TS repos (npm and pnpm extend this): Node.js and ESLint updates grouped, TypeScript held on 6, and weekly lock file maintenance between 5am and 7am Pacific on Sunday, opened as a draft PR",
   "extends": ["group:nodeJsWithTypes"],
+  "lockFileMaintenance": {
+    "enabled": true,
+    "automerge": false,
+    "draftPR": true,
+    "schedule": ["* 5-6 * * 0"]
+  },
   "packageRules": [
     {
-      "description": "Update ESLint, its plugins and configs, typescript-eslint and globals in one PR, since they break together",
+      "description": "Update ESLint, its plugins and configs, and typescript-eslint in one PR, since they break together",
+      "extends": ["packages:eslint"],
+      "groupName": "ESLint"
+    },
+    {
+      "description": "Add the ESLint packages packages:eslint misses to the ESLint group",
       "matchPackageNames": [
-        "eslint",
-        "@eslint/**",
-        "@eslint-react/**",
-        "eslint-plugin-*",
-        "eslint-config-*",
-        "typescript-eslint",
-        "@typescript-eslint/**",
         "globals",
+        "@eslint-react/**",
         "@next/eslint-plugin-next"
       ],
       "groupName": "ESLint"
