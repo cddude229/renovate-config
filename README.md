@@ -36,5 +36,10 @@ Changes here apply to every repo on its next Renovate run. Validate before mergi
 npx --yes --package renovate -- renovate-config-validator --strict --no-global *.json
 ```
 
+`.githooks/pre-commit` runs the same check before each commit. Enable it once per clone with
+`git config core.hooksPath .githooks`. It checks JSON syntax, then runs the validator only from npm's
+cache: it skips the validator if Renovate isn't cached and never fetches a newer release. Running the
+command above caches Renovate once. CI always validates against the latest release.
+
 Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/): start each with
 a type such as `feat:`, `fix:`, `docs:` or `chore:`.
