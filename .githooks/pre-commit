@@ -1,0 +1,18 @@
+#!/bin/sh
+# Fast local version of CI's validate job; CI stays the gate.
+set -eu
+cd "$(git rev-parse --show-toplevel)"
+
+if command -v jq >/dev/null 2>&1; then
+  jq empty *.json
+fi
+
+# Use only a cached Renovate (about 1s): a fresh download takes about 15s, so skip instead.
+out=$(npx --offline --yes --package renovate -- renovate-config-validator --strict --no-global *.json 2>&1) && exit 0
+case $out in
+  *ENOTCACHED*)
+    echo "pre-commit: no cached Renovate, so only JSON syntax was checked. Run the validator in the README once to cache it." >&2
+    exit 0 ;;
+esac
+printf '%s\n' "$out" >&2
+exit 1
