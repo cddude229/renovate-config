@@ -23,8 +23,8 @@
       "overridePackageName": "{{packageName}}_2.12_1.0"
     },
     {
-      "description": "Look up Maven dependencies on Google's Maven Central mirror, since Maven Central rate-limits the hosted app's shared IPs; the mirror lags Central by about half a day and has no directory listings, so sbt-package lookups stay on Central",
-      "matchDatasources": ["maven"],
+      "description": "Look up Maven dependencies on Google's Maven Central mirror, since Maven Central rate-limits the hosted app's shared IPs; the mirror lags Central by about half a day, and sbt-package falls back to maven-metadata.xml when the mirror 404s its directory listings",
+      "matchDatasources": ["maven", "sbt-package"],
       "registryUrls": ["https://maven-central.storage-download.googleapis.com/maven2/"]
     }
   ]
