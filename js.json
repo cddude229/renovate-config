@@ -1,12 +1,12 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "JS/TS repos (npm and pnpm extend this): Node.js and ESLint updates grouped, TypeScript held on 6, and weekly lock file maintenance between 5am and 7am Pacific on Sunday, opened as a draft PR",
+  "description": "JS/TS repos (npm and pnpm extend this): Node.js and ESLint updates grouped, TypeScript held on 6, and weekly lock file maintenance between 3am and 3pm Pacific on Sunday, opened as a draft PR",
   "extends": ["group:nodeJsWithTypes"],
   "lockFileMaintenance": {
     "enabled": true,
     "automerge": false,
     "draftPR": true,
-    "schedule": ["* 5-6 * * 0"]
+    "schedule": ["* 3-14 * * 0"]
   },
   "packageRules": [
     {
