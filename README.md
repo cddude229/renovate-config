@@ -9,7 +9,7 @@ fit, as `github>cddude229/renovate-config:<name>`:
 - **Schedule:** `weekly` limits dependency updates to Saturday instead of Wednesday and Saturday. List
   it after the default preset, since the later preset's `schedule` wins.
 - **JavaScript/TypeScript:** `npm` or `pnpm`. Both extend `js`, which groups major Node.js and ESLint
-  updates, holds TypeScript on 6 and runs lock file maintenance on Sunday.
+  updates, holds TypeScript on 6 and automerges lock file maintenance on Sunday.
 - **Go:** `go`.
 - **Scala (Maven or sbt):** `scala`.
 
