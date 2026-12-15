@@ -1,6 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Settings every repo shares: dependency updates between 3am and 3pm Pacific on Wednesday and Saturday, minor, patch and digest updates automerged in one PR (except breaking 0.x bumps), every other update opened as a draft PR, and at most 1 PR open at a time",
+  "description": "Settings every repo shares: dependency updates between 3am and 3pm Pacific on Wednesday and Saturday, minor, patch and digest updates automerged in one PR (except breaking 0.x bumps), and every other update opened as a draft PR, with no limit on open PRs",
   "extends": [
     "config:recommended",
     ":configMigration",
@@ -14,7 +14,8 @@
   "schedule": ["* 3-14 * * 3,6"],
   "semanticCommits": "enabled",
   "minimumReleaseAge": "7 days",
-  "prConcurrentLimit": 1,
+  "prHourlyLimit": 0,
+  "prConcurrentLimit": 0,
   "osvVulnerabilityAlerts": true,
   "dependencyDashboard": {
     "osvVulnerabilitySummary": "unresolved"

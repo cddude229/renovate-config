@@ -29,8 +29,8 @@ repo gets extra PRs, and a group that mixes automerged and manual updates doesn'
 open ready for review, because it takes `draftPR` from whichever update sorts first.
 
 If one update breaks the `non-major dependencies` PR, the rest wait with it. Hold that update back with
-`allowedVersions` in the repo until it's fixed. `prConcurrentLimit` counts drafts, so an open draft also
-blocks the next PR; security updates aren't counted.
+`allowedVersions` in the repo until it's fixed. There's no limit on open PRs, because
+Renovate counts drafts towards one: an unattended draft would block the automerged PR.
 
 Presets reference each other by full name (`github>cddude229/renovate-config:js`), so a preset always
 loads the presets it extends from `main`, even when tested from a branch.
