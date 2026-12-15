@@ -1,20 +1,16 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Go modules: gomodTidy and import path rewrites after updates, indirect dependency updates only for security fixes, and the Go toolchain and golangci-lint each updated in one PR",
+  "description": "Go modules: gomodTidy and import path rewrites after updates, indirect dependency updates only for security fixes, and major golangci-lint updates grouped",
   "extends": ["security:gomodIndirectSecurityUpdates"],
   "postUpdateOptions": ["gomodTidy", "gomodUpdateImportPaths"],
   "packageRules": [
     {
-      "description": "Update the golang Docker image and go.mod's go/toolchain directives together, so CI tests on the Go that ships",
-      "matchDepNames": ["golang", "go"],
-      "groupName": "Go toolchain"
-    },
-    {
-      "description": "Update the golangci-lint version and golangci-lint-action together, so CI and local linting change in one PR",
+      "description": "Update majors of golangci-lint and golangci-lint-action together, so CI and local linting change in one PR; default groups the rest",
       "matchPackageNames": [
         "golangci/golangci-lint",
         "golangci/golangci-lint-action"
       ],
+      "matchUpdateTypes": ["major"],
       "groupName": "golangci-lint"
     }
   ]

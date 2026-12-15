@@ -6,10 +6,8 @@ this page only says which to pick.
 Extend `github>cddude229/renovate-config` (`default.json`) in every repo, then add whichever of these
 fit, as `github>cddude229/renovate-config:<name>`:
 
-- **Schedule:** `weekly` limits dependency updates to Saturday instead of Wednesday and Saturday. List
-  it after the default preset, since the later preset's `schedule` wins.
-- **JavaScript/TypeScript:** `npm` or `pnpm`. Both extend `js`, which groups Node.js and ESLint updates,
-  holds TypeScript on 6 and runs lock file maintenance on Sunday.
+- **JavaScript/TypeScript:** `npm` or `pnpm`. Both extend `js`, which groups major Node.js and ESLint
+  updates, holds TypeScript on 6 and automerges lock file maintenance on Sunday.
 - **Go:** `go`.
 - **Scala (Maven or sbt):** `scala`.
 
@@ -19,11 +17,18 @@ Settings a repo sets itself replace the preset's value, except for `packageRules
 `customManagers`, `ignoreDeps`, `vulnerabilityAlerts` and `lockFileMaintenance`, which merge with it.
 Rules a repo adds therefore run after the preset's rules and win any conflict.
 
-The default preset automerges an update or opens it as a draft, with one gap: a group PR automerges
-only if every update in it does, but takes `draftPR` from whichever update sorts first. A non-major
-group that mixes an automerged update with a manual one, such as a `0.x` minor bump among patches in
-the `ESLint` group, can therefore open as neither, and CI that skips drafts runs on every rebase. Mark
-such a PR as a draft by hand if it matters.
+The default preset puts every update it automerges in one `non-major dependencies` PR, so a repo gets
+one automerged PR per run. The other presets' groups cover major updates only; a group that also matched
+minor or patch updates would pull them out of that PR. Each update that isn't automerged (majors, `0.x`
+minors) opens as a draft.
+
+A repo's own group rules run last, so limit them to `"matchUpdateTypes": ["major"]` too. Otherwise the
+repo gets extra PRs, and a group that mixes automerged and manual updates doesn't automerge but can still
+open ready for review, because it takes `draftPR` from whichever update sorts first.
+
+If one update breaks the `non-major dependencies` PR, the rest wait with it. Hold that update back with
+`allowedVersions` in the repo until it's fixed. There's no limit on open PRs, because
+Renovate counts drafts towards one: an unattended draft would block the automerged PR.
 
 Presets reference each other by full name (`github>cddude229/renovate-config:js`), so a preset always
 loads the presets it extends from `main`, even when tested from a branch.

@@ -1,6 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Settings every repo shares: dependency updates between 3am and 3pm Pacific on Wednesday and Saturday, minor, patch and digest updates automerged (except breaking 0.x bumps), every other update opened as a draft PR, and at most 1 PR open at a time",
+  "description": "Settings every repo shares: dependency updates between 3am and 3pm Pacific on Saturday, minor, patch and digest updates automerged in one PR (except breaking 0.x bumps), and every other update opened as a draft PR, with no limit on open PRs",
   "extends": [
     "config:recommended",
     ":configMigration",
@@ -11,10 +11,11 @@
   "assignees": ["cddude229"],
   "reviewers": ["cddude229"],
   "timezone": "America/Los_Angeles",
-  "schedule": ["* 3-14 * * 3,6"],
+  "schedule": ["* 3-14 * * 6"],
   "semanticCommits": "enabled",
   "minimumReleaseAge": "7 days",
-  "prConcurrentLimit": 1,
+  "prHourlyLimit": 0,
+  "prConcurrentLimit": 0,
   "osvVulnerabilityAlerts": true,
   "dependencyDashboard": {
     "osvVulnerabilitySummary": "unresolved"
@@ -40,28 +41,31 @@
       "prBodyColumns": ["Package", "Change", "Age", "Confidence", "OpenSSF"]
     },
     {
-      "description": "Update every action and reusable workflow in one PR so CI checks them together; with: inputs, runners and service images stay separate",
+      "description": "Update actions and reusable workflows in one PR, apart from the updates automerged below; with: inputs, runners and service images stay separate",
       "matchManagers": ["github-actions"],
       "matchDepTypes": ["action", "workflow"],
       "groupName": "GitHub Actions"
     },
     {
-      "description": "Automerge digest updates; every update no rule here automerges stays a draft, so CI that skips drafts waits until it is marked ready",
+      "description": "Automerge digest updates in the one non-major PR; every update no rule here automerges stays a draft, so CI that skips drafts waits until it is marked ready",
       "matchUpdateTypes": ["digest", "pinDigest"],
+      "groupName": "non-major dependencies",
       "automerge": true,
       "draftPR": false
     },
     {
-      "description": "Automerge patch updates, except of 0.0.x versions, where a patch bump is breaking under semver",
+      "description": "Automerge patch updates in the one non-major PR, except of 0.0.x versions, where a patch bump is breaking under semver",
       "matchCurrentVersion": "!/^[~^]?0\\.0\\./",
       "matchUpdateTypes": ["patch"],
+      "groupName": "non-major dependencies",
       "automerge": true,
       "draftPR": false
     },
     {
-      "description": "Automerge minor updates, except of 0.x versions, where a minor bump is breaking under semver",
+      "description": "Automerge minor updates in the one non-major PR, except of 0.x versions, where a minor bump is breaking under semver",
       "matchCurrentVersion": "!/^[~^]?0\\./",
       "matchUpdateTypes": ["minor"],
+      "groupName": "non-major dependencies",
       "automerge": true,
       "draftPR": false
     }
