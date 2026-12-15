@@ -1,9 +1,9 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Scala repos (Maven or sbt): Scala, its build tool and compiler plugin updated together, and Maven lookups sent to Google's Maven Central mirror",
+  "description": "Scala repos (Maven or sbt): major updates of Scala, its build tool and compiler plugin grouped, and Maven lookups sent to Google's Maven Central mirror",
   "packageRules": [
     {
-      "description": "Update Scala, the scala-lang modules, Maven or sbt and the Scala Maven plugin (net.alchim31.maven) in one PR, since they often release in the same run; other Maven plugins keep their own PRs",
+      "description": "Update majors of Scala, the scala-lang modules, Maven or sbt and the Scala Maven plugin (net.alchim31.maven) in one PR; default groups the rest, and majors of other Maven plugins keep their own PRs",
       "matchPackageNames": [
         "scala",
         "org.scala-lang:**",
@@ -13,6 +13,7 @@
         "net.alchim31.maven:**",
         "sbt/sbt"
       ],
+      "matchUpdateTypes": ["major"],
       "groupName": "Scala build"
     },
     {

@@ -1,7 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "JS/TS repos (npm and pnpm extend this): Node.js and ESLint updates grouped, TypeScript held on 6, and weekly lock file maintenance between 3am and 3pm Pacific on Sunday, opened as a draft PR",
-  "extends": ["group:nodeJsWithTypes"],
+  "description": "JS/TS repos (npm and pnpm extend this): major Node.js and ESLint updates grouped, TypeScript held on 6, and weekly lock file maintenance between 3am and 3pm Pacific on Sunday, opened as a draft PR",
   "lockFileMaintenance": {
     "enabled": true,
     "automerge": false,
@@ -10,8 +9,23 @@
   },
   "packageRules": [
     {
-      "description": "Update ESLint, its plugins and configs, and typescript-eslint in one PR, since they break together",
+      "description": "Update majors of the Node.js runtime and @types/node in one PR; default groups the rest. group:nodeJsWithTypes would claim every update type",
+      "matchDatasources": ["docker", "node-version"],
+      "matchPackageNames": ["/(?:^|/)node$/"],
+      "matchUpdateTypes": ["major"],
+      "groupName": "Node.js"
+    },
+    {
+      "description": "Add @types/node to the Node.js group",
+      "matchDatasources": ["npm"],
+      "matchPackageNames": ["@types/node"],
+      "matchUpdateTypes": ["major"],
+      "groupName": "Node.js"
+    },
+    {
+      "description": "Update majors of ESLint, its plugins and configs, and typescript-eslint in one PR, since they break together; default groups the rest",
       "extends": ["packages:eslint"],
+      "matchUpdateTypes": ["major"],
       "groupName": "ESLint"
     },
     {
@@ -21,6 +35,7 @@
         "@eslint-react/**",
         "@next/eslint-plugin-next"
       ],
+      "matchUpdateTypes": ["major"],
       "groupName": "ESLint"
     },
     {
